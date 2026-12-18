@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Computer with Airytec Switch Off",
+        "description": "On sends Wake-on-LAN, off puts the computer to sleep or shuts it down via the Airytec web interface, the state comes from a ping. If the computer is off right now, the login is not checked.",
+        "data": {
+          "name": "Name",
+          "host": "Host",
+          "mac": "MAC address",
+          "port": "Port",
+          "username": "User name",
+          "password": "Password",
+          "off_action": "Switching off",
+          "buttons": "Buttons",
+          "device_id": "Device"
+        },
+        "data_description": {
+          "name": "Name of the device, if it gets its own.",
+          "host": "IP address or host name, also used for the ping.",
+          "mac": "Of the network card that wakes the computer.",
+          "port": "Of the Airytec web interface, 8080 by default.",
+          "off_action": "What the switch does when turned off.",
+          "device_id": "Optional: put switch and buttons on an existing device, e.g. the one of a companion app. Empty: own device.",
+          "password": "Login of the Airytec web interface."
+        }
+      },
+      "reconfigure": {
+        "title": "Change computer",
+        "data": {
+          "name": "Name",
+          "host": "Host",
+          "mac": "MAC address",
+          "port": "Port",
+          "username": "User name",
+          "password": "Password",
+          "off_action": "Switching off",
+          "buttons": "Buttons",
+          "device_id": "Device"
+        },
+        "data_description": {
+          "name": "Name of the device, if it gets its own.",
+          "host": "IP address or host name, also used for the ping.",
+          "mac": "Of the network card that wakes the computer.",
+          "port": "Of the Airytec web interface, 8080 by default.",
+          "off_action": "What the switch does when turned off.",
+          "device_id": "Optional: put switch and buttons on an existing device, e.g. the one of a companion app. Empty: own device.",
+          "password": "Leave empty to keep the stored password."
+        }
+      }
+    },
+    "error": {
+      "required": "Must not be empty.",
+      "invalid_mac": "Not a MAC address, e.g. 00:11:22:33:44:55.",
+      "invalid_auth": "The computer rejected user name or password."
+    },
+    "abort": {
+      "already_configured": "This computer is already set up.",
+      "mac_changed": "The MAC address cannot be changed. Add the computer again instead.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "entity": {
+    "button": {
+      "shutdown": {
+        "name": "Shutdown"
+      },
+      "restart": {
+        "name": "Restart"
+      },
+      "hibernate": {
+        "name": "Hibernate"
+      }
+    }
+  },
+  "selector": {
+    "off_action": {
+      "options": {
+        "sleep": "Sleep",
+        "shutdown": "Shut down"
+      }
+    },
+    "buttons": {
+      "options": {
+        "shutdown": "Shutdown",
+        "restart": "Restart",
+        "hibernate": "Hibernate"
+      }
+    }
+  }
+}

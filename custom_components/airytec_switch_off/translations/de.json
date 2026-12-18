@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Rechner mit Airytec Switch Off",
+        "description": "An schickt Wake-on-LAN, aus versetzt den Rechner über die Airytec-Weboberfläche in Standby oder fährt ihn herunter, der Zustand kommt per Ping. Ist der Rechner gerade aus, wird die Anmeldung nicht geprüft.",
+        "data": {
+          "name": "Name",
+          "host": "Host",
+          "mac": "MAC-Adresse",
+          "port": "Port",
+          "username": "Benutzer",
+          "password": "Kennwort",
+          "off_action": "Ausschalten",
+          "buttons": "Knöpfe",
+          "device_id": "Gerät"
+        },
+        "data_description": {
+          "name": "Name des Geräts, wenn es ein eigenes bekommt.",
+          "host": "IP-Adresse oder Hostname, gilt auch für den Ping.",
+          "mac": "Der Netzwerkkarte, die den Rechner weckt.",
+          "port": "Der Airytec-Weboberfläche, meist 8080.",
+          "off_action": "Was der Schalter beim Ausschalten tut.",
+          "device_id": "Optional: Schalter und Knöpfe an ein vorhandenes Gerät hängen, etwa das einer Begleit-App. Leer: eigenes Gerät.",
+          "password": "Anmeldung der Airytec-Weboberfläche."
+        }
+      },
+      "reconfigure": {
+        "title": "Rechner ändern",
+        "data": {
+          "name": "Name",
+          "host": "Host",
+          "mac": "MAC-Adresse",
+          "port": "Port",
+          "username": "Benutzer",
+          "password": "Kennwort",
+          "off_action": "Ausschalten",
+          "buttons": "Knöpfe",
+          "device_id": "Gerät"
+        },
+        "data_description": {
+          "name": "Name des Geräts, wenn es ein eigenes bekommt.",
+          "host": "IP-Adresse oder Hostname, gilt auch für den Ping.",
+          "mac": "Der Netzwerkkarte, die den Rechner weckt.",
+          "port": "Der Airytec-Weboberfläche, meist 8080.",
+          "off_action": "Was der Schalter beim Ausschalten tut.",
+          "device_id": "Optional: Schalter und Knöpfe an ein vorhandenes Gerät hängen, etwa das einer Begleit-App. Leer: eigenes Gerät.",
+          "password": "Leer lassen, um das gespeicherte Kennwort zu behalten."
+        }
+      }
+    },
+    "error": {
+      "required": "Darf nicht leer sein.",
+      "invalid_mac": "Keine MAC-Adresse, z. B. 00:11:22:33:44:55.",
+      "invalid_auth": "Der Rechner hat Benutzer oder Kennwort abgelehnt."
+    },
+    "abort": {
+      "already_configured": "Dieser Rechner ist schon eingerichtet.",
+      "mac_changed": "Die MAC-Adresse lässt sich nicht ändern. Den Rechner dafür neu hinzufügen.",
+      "reconfigure_successful": "Gespeichert."
+    }
+  },
+  "entity": {
+    "button": {
+      "shutdown": {
+        "name": "Herunterfahren"
+      },
+      "restart": {
+        "name": "Neustart"
+      },
+      "hibernate": {
+        "name": "Ruhezustand"
+      }
+    }
+  },
+  "selector": {
+    "off_action": {
+      "options": {
+        "sleep": "Standby",
+        "shutdown": "Herunterfahren"
+      }
+    },
+    "buttons": {
+      "options": {
+        "shutdown": "Herunterfahren",
+        "restart": "Neustart",
+        "hibernate": "Ruhezustand"
+      }
+    }
+  }
+}

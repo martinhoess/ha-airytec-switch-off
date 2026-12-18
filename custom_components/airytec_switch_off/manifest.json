@@ -1,0 +1,17 @@
+{
+  "domain": "airytec_switch_off",
+  "name": "Airytec Switch Off",
+  "codeowners": [
+    "@martinhoess"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
+  "documentation": "https://github.com/martinhoess/ha-airytec-switch-off",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/martinhoess/ha-airytec-switch-off/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
