@@ -54,6 +54,24 @@ async def test_bad_input(hass: HomeAssistant) -> None:
     assert result["errors"] == {"mac": "invalid_mac", "host": "required"}
 
 
+async def test_bad_host_and_user(hass: HomeAssistant) -> None:
+    """Scheme or port in the host and a colon in the user name are refused."""
+    for host in ("http://192.0.2.10", "192.0.2.10:8080"):
+        result = await _user(hass, {**USER_INPUT, "host": host, "username": "a:b"})
+        assert result["errors"] == {"host": "invalid_host", "username": "invalid_username"}
+
+
+async def test_own_device_refused(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
+    """Linking to the device of an Airytec entry would delete the entities with it."""
+    aioclient_mock.get(URL, exc=TimeoutError)
+    entry = make_entry()
+    await setup(hass, entry)
+    own = dr.async_get(hass).async_get_device_by_identifier((DOMAIN, entry.entry_id), entry.entry_id)
+    result = await entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {**USER_INPUT, "device_id": own.id})
+    assert result["errors"] == {"device_id": "own_device"}
+
+
 async def test_duplicate(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
     """One entry per MAC."""
     make_entry().add_to_hass(hass)

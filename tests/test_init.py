@@ -111,6 +111,17 @@ async def test_linked_device(hass: HomeAssistant) -> None:
     assert {e.device_id for e in er.async_entries_for_config_entry(entities, entry.entry_id)} == {own.id}
 
 
+async def test_linked_to_own_device(hass: HomeAssistant) -> None:
+    """Stored link to the own device (dialog refuses it): entities stay."""
+    entry = make_entry()
+    await setup(hass, entry)
+    own = _own(hass, entry.entry_id)
+    hass.config_entries.async_update_entry(entry, data={**entry.data, "device_id": own.id})
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert er.async_get(hass).async_get("switch.pc").device_id == own.id
+
+
 async def test_linked_device_gone(hass: HomeAssistant) -> None:
     """A deleted device falls back to the own one."""
     entry = make_entry(device_id="deleted")

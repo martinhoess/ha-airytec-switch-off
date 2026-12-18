@@ -10,7 +10,7 @@ Beispieladressen kommen aus `192.0.2.0/24`, die MAC ist `00:11:22:33:44:55`.
 uv run -q --python 3.14 --no-project --with-requirements requirements_test.txt python -m pytest -q -p no:cacheprovider
 ```
 
-- Stand 2026-12-18: 18 grün (HA 2026.12.2).
+- Stand 2026-12-18: 21 grün (HA 2026.12.2).
 - `requirements_test.txt` pinnt `pytest-homeassistant` (Paketversion = HA-Version); `hacs.json` → `homeassistant` ist
   die Mindestversion.
 - `tests/test_init.py::test_ping` ruft das echte `ping` auf (127.0.0.1 antwortet, 192.0.2.1 nicht). Alle übrigen Tests

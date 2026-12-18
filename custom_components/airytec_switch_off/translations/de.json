@@ -52,7 +52,10 @@
     "error": {
       "required": "Darf nicht leer sein.",
       "invalid_mac": "Keine MAC-Adresse, z. B. 00:11:22:33:44:55.",
-      "invalid_auth": "Der Rechner hat Benutzer oder Kennwort abgelehnt."
+      "invalid_auth": "Der Rechner hat Benutzer oder Kennwort abgelehnt.",
+      "invalid_host": "Nur IP-Adresse oder Hostname, ohne http:// und Port.",
+      "invalid_username": "Darf keinen Doppelpunkt enthalten.",
+      "own_device": "Das ist das Gerät eines Airytec-Eintrags. Für ein eigenes Gerät das Feld leer lassen."
     },
     "abort": {
       "already_configured": "Dieser Rechner ist schon eingerichtet.",

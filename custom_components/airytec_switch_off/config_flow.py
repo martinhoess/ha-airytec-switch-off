@@ -89,6 +89,13 @@ class AirytecConfigFlow(ConfigFlow, domain=DOMAIN):
             errors = {k: "required" for k in (CONF_NAME, CONF_HOST, CONF_USERNAME) if k not in data}
             if not MAC.match(data[CONF_MAC]):
                 errors[CONF_MAC] = "invalid_mac"
+            if any(c in data.get(CONF_HOST, "") for c in ":/ "):
+                errors[CONF_HOST] = "invalid_host"
+            if ":" in data.get(CONF_USERNAME, ""):
+                errors[CONF_USERNAME] = "invalid_username"  # basic auth cannot carry it
+            if (device_id := data.get(CONF_DEVICE_ID)) and (device := dr.async_get(self.hass).async_get(device_id)):
+                if any(domain == DOMAIN for domain, _ in device.identifiers):
+                    errors[CONF_DEVICE_ID] = "own_device"
             if entry is None and CONF_PASSWORD not in data:
                 errors[CONF_PASSWORD] = "required"
             if not errors:

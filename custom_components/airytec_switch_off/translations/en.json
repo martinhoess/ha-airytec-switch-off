@@ -52,7 +52,10 @@
     "error": {
       "required": "Must not be empty.",
       "invalid_mac": "Not a MAC address, e.g. 00:11:22:33:44:55.",
-      "invalid_auth": "The computer rejected user name or password."
+      "invalid_auth": "The computer rejected user name or password.",
+      "invalid_host": "Only the IP address or host name, without http:// or port.",
+      "invalid_username": "Must not contain a colon.",
+      "own_device": "This is the device of an Airytec entry. Leave the field empty for an own device."
     },
     "abort": {
       "already_configured": "This computer is already set up.",

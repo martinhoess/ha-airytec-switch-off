@@ -5,12 +5,11 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_DEVICE_ID, Platform
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import config_validation as cv, device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from .airytec import BUTTONS, CONF_BUTTONS, DOMAIN, Airytec
 
 PLATFORMS = [Platform.BUTTON, Platform.SWITCH]
-CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 type AirytecConfigEntry = ConfigEntry[Airytec]
 
@@ -45,7 +44,7 @@ def _remove_own_device_if_linked(hass: HomeAssistant, entry: AirytecConfigEntry)
     """Entities on another device leave our own one empty."""
     registry = dr.async_get(hass)
     linked = entry.data.get(CONF_DEVICE_ID)
-    if linked and registry.async_get(linked) and (
-        own := registry.async_get_device_by_identifier((DOMAIN, entry.entry_id), entry.entry_id)
-    ):
+    own = registry.async_get_device_by_identifier((DOMAIN, entry.entry_id), entry.entry_id)
+    # removing a device takes its entities along, so never the one they are on
+    if own and linked and linked != own.id and registry.async_get(linked):
         registry.async_remove_device(own.id)
