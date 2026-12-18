@@ -5,7 +5,7 @@ web interface. Set up in the UI, no YAML.
 
 - one entry per computer
 - a switch: on sends Wake-on-LAN, off puts the computer to sleep or shuts it down, the state comes from a ping
-- buttons for shutdown, restart and hibernate, each one optional
+- buttons for sleep, shutdown, restart and hibernate, each one optional, e.g. sleep for a computer whose switch shuts it down
 - the entities can go on a device of their own or on an existing one, e.g. the device of a companion app
 
 Airytec Switch Off runs as a Windows service, so it works without anyone logged in. It speaks plain HTTP with basic
@@ -32,7 +32,7 @@ Settings → Devices & services → Add integration → Airytec Switch Off.
 | Port | of the web interface, 8080 by default |
 | User name, password | login of the web interface |
 | Switching off | sleep or shut down |
-| Buttons | shutdown, restart, hibernate |
+| Buttons | sleep, shutdown, restart, hibernate; shutdown and restart by default |
 | Device | optional: an existing device for switch and buttons |
 
 If the computer is off while you add it, the login is not checked. Everything but the MAC can be changed later with

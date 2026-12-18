@@ -29,6 +29,7 @@ async def test_entities(hass: HomeAssistant, ping: MagicMock) -> None:
     assert hass.states.get("button.pc_shutdown")
     assert hass.states.get("button.pc_restart")
     assert hass.states.get("button.pc_hibernate") is None
+    assert hass.states.get("button.pc_sleep") is None
     device = _own(hass, hass.config_entries.async_entries(DOMAIN)[0].entry_id)
     assert device.name == "PC"
     ping.return_value = False
@@ -54,10 +55,13 @@ async def test_turn_off(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 
 async def test_buttons(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
     """Every button runs its action; an error reaches the caller."""
+    aioclient_mock.get(URL, params={"action": "System.Sleep"}, status=200)
     aioclient_mock.get(URL, params={"action": "System.Restart"}, status=200)
     aioclient_mock.get(URL, params={"action": "System.Hibernate"}, status=500)
-    await setup(hass, make_entry(buttons=["restart", "hibernate"]))
+    await setup(hass, make_entry(off_action="shutdown", buttons=["sleep", "restart", "hibernate"]))
+    await hass.services.async_call("button", "press", {"entity_id": "button.pc_sleep"}, blocking=True)
     await hass.services.async_call("button", "press", {"entity_id": "button.pc_restart"}, blocking=True)
+    assert [str(call[1]) for call in aioclient_mock.mock_calls] == [f"{URL}?action=System.Sleep", f"{URL}?action=System.Restart"]
     with pytest.raises(HomeAssistantError, match="HTTP 500"):
         await hass.services.async_call("button", "press", {"entity_id": "button.pc_hibernate"}, blocking=True)
 

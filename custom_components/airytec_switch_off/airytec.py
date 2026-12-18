@@ -19,7 +19,7 @@ CONF_BUTTONS = "buttons"
 
 # what the switch may do when turned off, and which buttons there are
 OFF_ACTIONS = ["sleep", "shutdown"]
-BUTTONS = ["shutdown", "restart", "hibernate"]
+BUTTONS = ["sleep", "shutdown", "restart", "hibernate"]
 ACTIONS = {
     "sleep": "System.Sleep",
     "shutdown": "System.Shutdown",

@@ -65,6 +65,9 @@
   },
   "entity": {
     "button": {
+      "sleep": {
+        "name": "Standby"
+      },
       "shutdown": {
         "name": "Herunterfahren"
       },
@@ -85,6 +88,7 @@
     },
     "buttons": {
       "options": {
+        "sleep": "Standby",
         "shutdown": "Herunterfahren",
         "restart": "Neustart",
         "hibernate": "Ruhezustand"

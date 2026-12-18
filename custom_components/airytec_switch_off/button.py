@@ -1,4 +1,4 @@
-"""Buttons for shutdown, restart and hibernate, each one optional."""
+"""Buttons for sleep, shutdown, restart and hibernate, each one optional."""
 
 from __future__ import annotations
 
