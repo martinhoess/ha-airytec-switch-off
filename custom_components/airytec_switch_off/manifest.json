@@ -1,6 +1,9 @@
 {
   "domain": "airytec_switch_off",
   "name": "Airytec Switch Off",
+  "categories": [
+    "computers_network"
+  ],
   "codeowners": [
     "@martinhoess"
   ],
